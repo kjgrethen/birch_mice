@@ -11,7 +11,7 @@ library(progress) #for progress bar for lengthy procedures
 #library(parallel) # to run on several cores
 
 #set path
-data_path = "//sshfs/idQyuCd7MH@io.erda.au.dk!2222"
+data_path = "Z:/"   # ERDA share mounted as Z: (SSHFS-Win). Never put the share-link ID in code.
 
 #read in file containing all paths to images in directory
 files = fread(file = file.path(data_path, "file_list_utf8.txt"), header = FALSE, col.names = "filepath", sep = "\n")
