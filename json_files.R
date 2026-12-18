@@ -8,8 +8,9 @@ for(lib in libraries){
 
 # Clean R
 rm(list=ls()) 
+work_dir = "C:/path/to/your/work/folder"   # EDIT: your local working folder (holds birch_mice_project/, birch_mice_noVC/, ... )
 
-path_data = file.path('C:/Users/au784040/Documents_C/birch_mice_noVC/training/sorted')
+path_data = file.path(file.path(work_dir, 'birch_mice_noVC/training/sorted'))
 folder = "annotations_other"
 output_folder = "annotations_other_update"
 

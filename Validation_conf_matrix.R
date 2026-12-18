@@ -15,6 +15,7 @@ for(lib in libraries){
 
 # Clean R
 rm(list=ls()) 
+work_dir = "C:/path/to/your/work/folder"   # EDIT: your local working folder (holds birch_mice_project/, birch_mice_noVC/, ... )
 
 source('calc.iou.R')
 source('plot.boxes.R')
@@ -27,12 +28,12 @@ folder= "model10"
 graph = "conf_matrix10.pdf"
 
 
-path_data = file.path('C:/Users/au784040/Documents_C/birch_mice_project', folder)
+path_data = file.path(file.path(work_dir, 'birch_mice_project'), folder)
 #path_signe = 'analysis/results/annotations_signe'
 #path_test_set = 'analysis/results/annotations_signe_for_batnet/testing'
 #path_batnet = sprintf(
 #  'analysis/results/batnet/2024_03_31_%s_%s/detected_bats.csv', way, model)
-path_pdf = file.path('C:/Users/au784040/Documents_C/birch_mice_project', folder, graph) 
+path_pdf = file.path(file.path(work_dir, 'birch_mice_project'), folder, graph) 
 
 # Load data and function
 batnet = fread(file.path(path_data, "model_outcome.csv"))

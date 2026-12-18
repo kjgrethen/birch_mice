@@ -4,11 +4,12 @@ library(jsonlite)
 
 #clear workspace
 rm(list = ls())
+work_dir = "C:/path/to/your/work/folder"   # EDIT: your local working folder (holds birch_mice_project/, birch_mice_noVC/, ... )
 
 set.seed(42)
 
 #set path
-data_path = file.path("C:/Users/au784040/Documents_C/birch_mice_project/training")
+data_path = file.path(file.path(work_dir, "birch_mice_project/training"))
 
 training_data = data.table(image = character(1000), annot = character(1000))
 

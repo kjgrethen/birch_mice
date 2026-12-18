@@ -15,6 +15,7 @@ for(lib in libraries){
 
 # Clean R
 rm(list=ls()) 
+work_dir = "C:/path/to/your/work/folder"   # EDIT: your local working folder (holds birch_mice_project/, birch_mice_noVC/, ... )
 
 source('calc.iou.R')
 source('plot.boxes.R')
@@ -27,12 +28,12 @@ folder= "deepfaune"
 graph = "conf_matrix.pdf"
 
 
-path_data = file.path('C:/Users/au784040/Documents_C/birch_mice_project', folder)
+path_data = file.path(file.path(work_dir, 'birch_mice_project'), folder)
 #path_signe = 'analysis/results/annotations_signe'
 #path_test_set = 'analysis/results/annotations_signe_for_batnet/testing'
 #path_batnet = sprintf(
 #  'analysis/results/batnet/2024_03_31_%s_%s/detected_bats.csv', way, model)
-path_pdf = file.path('C:/Users/au784040/Documents_C/birch_mice_project', folder, graph) 
+path_pdf = file.path(file.path(work_dir, 'birch_mice_project'), folder, graph) 
 
 # Load data and function
 deepfaune = fread(file.path(path_data, "deepfaune.csv"))
@@ -220,7 +221,7 @@ message('Done.')
 mistakes = compar[orig_species != prediction,]
 
 file.copy(
-  from = file.path("C:/Users/au784040/Documents_C/birch_mice_project/training/training_set4", "validation_images", mistakes$filename),
-  to   = file.path("C:/Users/au784040/Documents_C/birch_mice_project/deepfaune","mistakes", mistakes$filename),
+  from = file.path(file.path(work_dir, "birch_mice_project/training/training_set4"), "validation_images", mistakes$filename),
+  to   = file.path(file.path(work_dir, "birch_mice_project/deepfaune"),"mistakes", mistakes$filename),
   overwrite = FALSE
 )

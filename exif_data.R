@@ -2,6 +2,7 @@
 
 #clear workspace
 rm(list = ls())
+work_dir = "C:/path/to/your/work/folder"   # EDIT: your local working folder (holds birch_mice_project/, birch_mice_noVC/, ... )
 
 set.seed(42)
 library(data.table) # data.frames better
@@ -28,7 +29,7 @@ files = files[!is.na(image_no)]
 files[, filepath := sub("^Z", "Y", filepath)]
 
 #run with external exif tool because exif r is too slow
-exiftool_path = file.path("C:/Users/au784040/Documents_C/exiftool-13.32_64/exiftool.exe")
+exiftool_path = "C:/path/to/exiftool.exe"   # EDIT: ExifTool (https://exiftool.org)
 
 filepaths <- files$filepath
 batch_size <- 1000
@@ -73,7 +74,7 @@ all_results[, (char_cols) := lapply(.SD, function(x) gsub("\t", " ", x)), .SDcol
 #save table of exif_data
 fwrite(
   all_results,
-  file = file.path("C:/Users/au784040/Documents_C/BirchMice", "exif_exp.csv"),
+  file = file.path(file.path(work_dir, "BirchMice"), "exif_exp.csv"),
   #sep = ";",
   #dec = ".",
   #na = "",

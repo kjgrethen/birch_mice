@@ -1,6 +1,7 @@
 #test Böhner model
 
 set.seed(42)
+work_dir = "C:/path/to/your/work/folder"   # EDIT: your local working folder (holds birch_mice_project/, birch_mice_noVC/, ... )
 ## load libraries
 library("keras")
 library("tensorflow")
@@ -11,7 +12,7 @@ reticulate::py_discover_config()  # check that R is using the correct anaconda e
 
 
 ## set directories
-model.dir = "C:/Users/au784040/Documents_C/Image_Classification/camera_trap_workflow-main/model"
+model.dir = file.path(work_dir, "Image_Classification/camera_trap_workflow-main/model")
 model.name <- "small_mammal_classification_model_2022.h5"  # name of the classification model
 image.dir <- "Z:/training" # folder with images
 
